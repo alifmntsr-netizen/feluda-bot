@@ -1,1 +1,9 @@
-{"version":2,"builds":[{"src":"api/webhook.js","use":"@vercel/node"}],"routes":[{"src":"/api/webhook","dest":"api/webhook.js"}]}
+{
+  "version": 2,
+  "functions": {
+    "api/webhook.js": {
+      "runtime": "@vercel/node@3.0.11"
+    }
+  },
+  "routes": [{ "src": "/api/webhook", "dest": "/api/webhook.js" }]
+}
