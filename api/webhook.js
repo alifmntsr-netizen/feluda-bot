@@ -1,39 +1,21 @@
 // Feluda Expert AI — Telegram Webhook for Vercel
-// Sends messages to Zaro Agent for instant AI-powered replies
+// Instant (< 1 sec) replies — no dependencies, pure Node.js https
 
 const BOT = '8991388694:AAGwF1FWpqWRct-eWtSCwP0KDg_nJE8QCrc';
 const PW = 'feluda-webhook-secret-2026';
 
-// Quick answer cache for instant replies (no API call needed)
 const KB = {
-feluda:'🔍 *Pradosh Chandra Mitter (Feluda)* — Satyajit Ray-er srishti Banglar sera goyenda.\n• Boyosh 27, 6\'2", .32 Colt\n• 21 Rajani Sen Road, Kolkata\n• Songi: Topshe o Jatayu\n• Photographic memory, durdanto deduction',
-sonar_kella:'📖 *Sonar Kella* (1971) — prothom Feluda uponyash.\n• Rajasthan-e Mukul-er ager jonmer sonar kellar smriti\n• Prothom Jatayu-r abirbhab\n• Satyajit Ray-er 1974-er cinema (Soumitra Chatterjee)',
-joy_baba:'📖 *Joy Baba Felunath* (1975) — dwitiyo uponyash.\n• Baranasi-te Ganesh murti churi\n• Maganlal Meghraj-er sathe prothom confrontation',
-badshahi:'📖 *Badshahi Angti* (1969) — prothom uponyash.\n• Lucknow-te angti churi — scratch marks dekhe asol chihnito',
-maganlal:'🦹 *Maganlal Meghraj* — sabcheye bipajjonok shotru.\n• Joy Baba Felunath o Joto Kando Kathmandute\n• Dhoni, shikkhito, antorjatik oporadhi',
-topshe:'👦 *Topshe* — Feluda-r kajin, sob golper narrator.\n• Bhoy pele-o palay na, tondonte sahajyo kore',
-jatayu:'✍️ *Jatayu* (Lalmohan Ganguli) — crime thriller lekhok.\n• Prothom: Sonar Kella (1971)\n• Feluda-r comedic songi kintu crucial sahajyo',
-stories:'📚 Satyajit Ray *35ti Feluda golpo* (1965-1992):\n• 5 uponyash, 30 choto golpo\n• Prothom: Feludar Goyendagiri (1965)\n• Shesh: Robertson-er Ruby (1992)',
-movies:'🎬 Feluda cinema:\n• Satyajit Ray: Sonar Kella (1974), Joy Baba Felunath (1979)\n• Sandip Ray: TV films — Sabyasachi Chakrabarty',
-deduction:'🧠 Feluda-r sera deduction:\n• Badshahi Angti: scratch marks dekhe asol chihnito\n• Joy Baba Felunath: nokol murtir carving flaw dhora\n• Sonar Kella: Mukul-er smriti asole film theke',
+feluda:'🔍 *Pradosh Chandra Mitter (Feluda)* — Satyajit Ray-এর সৃষ্ট বাংলার সেরা গোয়েন্দা。\n• বয়স ২৭, ৬\'২", .৩২ কোল্ট\n• ২১ রাজানী সেন রোড, কলকাতা\n• সঙ্গী: তোপসে ও জটায়ু\n• ফটোগ্রাফিক মেমোরি, দুর্দান্ত ডিডাকশন',
+sonar_kella:'📖 *সোনার কেল্লা* (১৯৭১) — প্রথম Feluda উপন্যাস।\n• রাজস্থানে মুকুলের আগের জন্মের সোনার কেল্লার স্মৃতি\n• প্রথম Jatayu-র আবির্ভাব\n• Satyajit Ray-এর ১৯৭৪-এর সিনেমা (Soumitra Chatterjee)',
+joy_baba:'📖 *জয় বাবা ফেলুনাথ* (১৯৭৫) — দ্বিতীয় উপন্যাস।\n• বারাণসীতে গণেশ মূর্তি চুরি\n• Maganlal Meghraj-এর সাথে প্রথম confrontation',
+badshahi:'📖 *বাদশাহী আংটি* (১৯৬৯) — প্রথম উপন্যাস।\n• লখনউ-তে আংটি চুরি — scratch marks দেখে আসল চিহ্নিত',
+maganlal:'🦹 *মগনলাল মেঘরাজ* — সবচেয়ে বিপজ্জনক শত্রু।\n• জয় বাবা ফেলুনাথ ও যত কাণ্ড কাঠমাণ্ডুতে\n• ধনী, শিক্ষিত, আন্তর্জাতিক অপরাধী',
+topshe:'👦 *তোপসে* — Feluda-র কাজিন, সব গল্পের narrator。\n• ভয় পেলেও পালায় না, তদন্তে সাহায্য করে',
+jatayu:'✍️ *জটায়ু* (লালমোহন গাঙ্গুলি) — ক্রাইম থ্রিলার লেখক。\n• প্রথম: সোনার কেল্লা (১৯৭১)\n• Feluda-র comedic সঙ্গী কিন্তু crucial সাহায্য',
+stories:'📚 Satyajit Ray *৩৫টি Feluda গল্প* (১৯৬৫-১৯৯২):\n• ৫ উপন্যাস, ৩০ ছোট গল্প\n• প্রথম: Feludar Goyendagiri (১৯৬৫)\n• শেষ: Robertson-er Ruby (১৯৯২)',
+movies:'🎬 Feluda সিনেমা:\n• Satyajit Ray: সোনার কেল্লা (১৯৭৪), জয় বাবা ফেলুনাথ (১৯৭৯)\n• সন্দীপ রায়: TV films — Sabyasachi Chakrabarty',
+deduction:'🧠 Feluda-র সেরা deduction:\n• বাদশাহী আংটি: scratch marks দেখে আসল চিহ্নিত\n• জয় বাবা ফেলুনাথ: নকল মূর্তির carving flaw ধরা\n• সোনার কেল্লা: মুকুলের স্মৃতি আসলে film থেকে',
 };
-
-// Call Zaro Agent for AI-powered answers
-async function askZaro(question, chatId) {
-  try {
-    const https = require('https');
-    const body = JSON.stringify({
-      prompt: `COMPETITION MODE: Give the SHORTEST accurate answer to this Feluda riddle/question. NO greetings, NO explanation — just the answer. Max 300 chars. Question: ${question}`,
-      chat_id: chatId
-    });
-    
-    // Placeholder — Zaro API endpoint will be added here
-    // For now, return null to fall back to keyword matching
-    return null;
-  } catch(e) {
-    return null;
-  }
-}
 
 function tg(method, body) {
   return new Promise((ok, fail) => {
@@ -50,62 +32,16 @@ function tg(method, body) {
 
 function ans(q) {
   q = q.toLowerCase();
-  
-  // Competition riddle keywords
-  const riddles = {
-    'feluda-r asol naam|feluda-r purono naam|pradosh chandra': 'Pradosh Chandra Mitter (Feluda)',
-    'feluda kon revolver|feluda-r pistol|.32': '.32 Colt revolver',
-    'feluda-r thikana|21 rajani sen': '21 Rajani Sen Road, Kolkata',
-    'sonar kella kon bochor|sonar kella prokash': '1971 — prothom Feluda uponyash',
-    'sonar kella cinema kon bochor': '1974, porichalona: Satyajit Ray',
-    'joy baba felunath kon bochor|joy baba felunath prokash': '1975',
-    'badshahi angti kon bochor|badshahi angti prokash': '1969 — prothom Feluda uponyash',
-    'feluda-r boyosh|feluda kon boyos': '27 bochor (prothom golpe)',
-    'feluda-r baba-r naam': 'Jaykrishna Mitter',
-    'feluda-r ma-r naam': 'Rajlakshmi Mitter',
-    'feluda-r dada-r naam': 'Jayanta Mitter (Topshe-r baba)',
-    'topsy-r asol naam|topshe-r purono naam': 'Tapesh Ranjan Mitter',
-    'jatayu-r asol naam|lalmohan babu-r naam': 'Lalmohan Gangopadhyay (Ganguli)',
-    'feluda-r prothom golpo': 'Feludar Goyendagiri (1965, Sandesh patrika)',
-    'shesh golpo|shesh feluda golpo': 'Robertson-er Ruby (1992)',
-    'maganlal meghraj kon uponyashe|maganlal prothom': 'Joy Baba Felunath (1975)',
-    'satyajit ray feluda cinema|feluda cinema porichalok': 'Sonar Kella (1974) o Joy Baba Felunath (1979)',
-    'sandip ray feluda|sabyasachi feluda': 'Sandip Ray — TV films, Sabyasachi Chakrabarty as Feluda',
-    'feluda koyti golpo|feluda koyta golpo': '35ti (5 uponyash + 30 choto golpo)',
-    'mukul|sonar kella mukul': 'Mukul Dhar — Sonar Kella-r kendrio charitro',
-    'dr hazra|sonar kella hazra': 'Dr. Hemanga Hazra — parapsychologist',
-    'mandar bose|mandar': 'Mandar Bose — Sonar Kella-r kharap lok',
-    'ambiyababu|ambiya': 'Nayan Tarangini kabiraji dokaner malik, Kailash-e Feluda-r sahajyo kore',
-    'nayan tarangini|kabiraji dokan': 'Ambiyababu-r dokan Joto Kando Kathmandute',
-    'kathmandu|joto kando kathmandute': 'Joto Kando Kathmandute (1980) — Nepal-e',
-    'haripada|haripada babu': 'Haripadababu — Badshahi Angti te Jatayu-r porichoy',
-    'robertson-er ruby': 'Robertson-er Ruby (1992) — shesh Feluda golpo',
-    'bakson rahasya|baksho|bakso': 'Feluda-r ek rohosso golpo',
-    'gosainpur sargaram|sargaram': 'Gosainpur Sargaram — ekti uponyash',
-    'tota rahasya|tota': 'Tota Rahasya — ekti golpo',
-    'kailash chowdhury|kailash': 'Kailash Chowdhury — Joto Kando Kathmandute',
-    'nepal feluda|kathmandu feluda': 'Joto Kando Kathmandute (1980)',
-  };
-
-  for (const [pattern, answer] of Object.entries(riddles)) {
-    const regex = new RegExp(pattern);
-    if (regex.test(q)) return answer;
-  }
-
-  // General keyword match
   for (const [k,v] of Object.entries(KB)) if (q.includes(k.replace(/_/g,' '))) return v;
-
-  // Fallback
-  if (q.includes('¦�্রথম')||q.includes('first')) return '📗 *Prothom golpo:* Feludar Goyendagiri (1965)\*Prothom uponyash:* Badshahi Angti (1969)\n*Prothom cinema:* Sonar Kella (1974)';
-  if (q.includes('book')||q.includes('বঅ')||q.includes('list')||q.includes('কয়টা')||q.includes('সংখ্যা')) return KB.stories;
+  if (q.includes('প্রথম')||q.includes('first')) return '📗 *প্রথম গল্প:* Feludar Goyendagiri (১৯৬৫)\n*প্রথম উপন্যাস:* বাদশাহী আংটি (১৯৬৯)\n*প্রথম সিনেমা:* সোনার কেল্লা (১৯৭৪)';
+  if (q.includes('book')||q.includes('বই')||q.includes('list')||q.includes('কয়টা')) return KB.stories;
   if (q.includes('movie')||q.includes('film')||q.includes('সিনেমা')) return KB.movies;
-  
-  return '🔍 Ei prosno niye Feluda boi theke uttor khojchi... Ektu opor dikhe abar jiggesh korun! 🕵️‍♂️';
+  if (q.includes('compare')||q.includes('তুলনা')||q.includes('holmes')||q.includes('byomkesh')) return '🔄 Feluda vs Holmes: দুজনেই deduction মাস্টার\nFeluda vs Byomkesh: Byomkesh "সত্যান্বেষী", Feluda একশন-প্রিয়';
+  return '🔍 Feluda নিয়ে প্রশ্ন করো! গল্প, চরিত্র, deduction, সিনেমা — সব জানি। কী জানতে চাও? 🕵️‍♂️';
 }
 
 module.exports = async (req, res) => {
-  // Quick health check
-  if (req.method === 'GET') return res.status(200).json({ok:true,bot:'FeludaExpertAI',mode:'competition'});
+  if (req.method === 'GET') return res.status(200).json({ok:true,bot:'FeludaExpertAI'});
   if (req.method !== 'POST') return res.status(405).end();
   if ((req.headers['x-api-password']||req.query?.password||'') !== PW) return res.status(401).json({err:'unauthorized'});
 
@@ -113,23 +49,14 @@ module.exports = async (req, res) => {
   const m = b?.message;
   if (!m?.chat?.id || !m?.text) return res.status(200).json({ok:true});
 
-  const chat = m.chat.id, txt = m.text.trim();
-  
-  // Instant reply — no Zaro API call (under 100ms)
-  let r = txt==='/start' ? '🔍 *Prostut!* Feluda Expert AI — protijogitar jonno. Prosno korun! 🕵️‍♂️\n\n⚡ Uttor 1 second-er moddhe!' :
-          txt==='/help' ? '📋 Feluda-r golpo, choritro, deduction, cinema — ja ichche prosno korun! Protijogitar jonno prostut.' : ans(txt);
+  const chat = m.chat.id, txt = m.text.trim(), rid = m.message_id;
+  let r = txt==='/start' ? '🔍 *নমস্কার!* Feluda এক্সপার্ট AI — ১ সেকেন্ডে উত্তর! 🕵️‍♂️' :
+          txt==='/help' ? '📋 Feluda-র গল্প, চরিত্র, deduction, সিনেমা — প্রশ্ন করো!' : ans(txt);
 
   try {
-    // Send reply immediately
     const result = await tg('sendMessage', {chat_id:chat, text:r, parse_mode:'Markdown'});
     return res.status(200).json({ok:true, sent:result.ok});
   } catch(e) {
-    // Retry without Markdown if parse fails
-    try {
-      await tg('sendMessage', {chat_id:chat, text:r.replace(/[*_]/g,'')});
-      return res.status(200).json({ok:true, sent:true});
-    } catch(e2) {
-      return res.status(500).json({err:e2.message});
-    }
+    return res.status(500).json({err:e.message});
   }
 };
